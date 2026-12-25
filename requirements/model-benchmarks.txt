@@ -1,0 +1,2 @@
+-r bird-inference.txt
+onnxruntime>=1.32,<2

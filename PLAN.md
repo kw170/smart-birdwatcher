@@ -68,11 +68,14 @@ The upload, saved image, journal, and SQLite record were verified across a serve
 
 **Goal:** Identify birds locally by photo and song and make the results easy for Grandma to use.
 
+The [laptop bird detection experiment](README.md#try-bird-detection-on-a-photo) gives you a baseline to try on bird photos and empty feeder scenes before the camera is available.
+
 ### Inference and data
 
 - [ ] Get a USB microphone and PIR motion sensor. Check microphone placement, then compare PIR triggers with camera motion detection before choosing how to use them.
 - [ ] Collect and label representative clear feeder photos of local species, plus empty frames and false triggers. Keep a separate evaluation set.
 - [ ] Benchmark lightweight bird detection and species classification candidates using TensorFlow Lite or ONNX Runtime. Confirm the model licenses and Raspberry Pi OS ARM64 support.
+- [ ] Connect the Pi camera capture pipeline to the Lite0 detector and AIY classifier in the standalone bird_inference package.
 - [ ] On the Pi, measure accuracy, end-to-end latency, CPU and memory use, and power with and without inference. Select models based on the measured results.
 - [ ] Add confidence thresholds and an unknown result. Store the model version, confidence, and whether the identification came from image or audio.
 - [ ] Run BirdNET locally. Test with known calls and background recordings, and check microphone gain and wind noise. Link audio detections to visits only when the timing supports the match.

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Birdwatching journal</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='/journal.css') }}">
-  <script src="{{ url_for('static', path='/journal.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', path='/journal_styles.css') }}">
+  <script src="{{ url_for('static', path='/journal_interactions.js') }}" defer></script>
 </head>
 <body>
   <main>
@@ -18,15 +18,22 @@
       {% if error %}
       <p class="error" role="alert">{{ error }}</p>
       {% endif %}
-      <form action="{{ url_for('add_sighting') }}" method="post" enctype="multipart/form-data">
-        <div class="field">
-          <label for="species">Species</label>
-          <input id="species" name="species" type="text" maxlength="100" value="{{ species }}" required>
-        </div>
+      <form action="{{ url_for('add_sighting') }}" method="post" enctype="multipart/form-data"
+            data-suggestion-url="{{ url_for('suggest_species') }}">
         <div class="field">
           <label for="photo">Photo</label>
           <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint" required>
           <small id="photo-hint">JPEG, PNG, or WebP up to 10 MB and 24 megapixels.</small>
+        </div>
+        <figure class="photo-preview" id="photo-preview" hidden>
+          <img id="original-photo" alt="Preview of your full uploaded photo">
+          <figcaption>Original photo</figcaption>
+        </figure>
+        <div class="field">
+          <label for="species">Species</label>
+          <input id="species" name="species" type="text" maxlength="100" value="{{ species }}" required>
+          <p id="suggestion-status" role="status"></p>
+          <div id="suggestions" class="suggestions" role="group" aria-label="Species suggestions" hidden></div>
         </div>
         <button type="submit">Save sighting</button>
       </form>
@@ -39,7 +46,9 @@
         {% for sighting in sightings %}
         <li>
           <article class="sighting">
-            <img src="{{ url_for('sighting_photo', sighting_id=sighting.id) }}" alt="Sighting of {{ sighting.species }}" loading="lazy">
+            <a href="{{ url_for('sighting_photo', sighting_id=sighting.id) }}" target="_blank" rel="noopener">
+              <img src="{{ url_for('sighting_photo', sighting_id=sighting.id) }}" alt="Open the full photo of {{ sighting.species }}" loading="lazy">
+            </a>
             <div class="sighting-details">
               <h3>{{ sighting.species }}</h3>
               <time datetime="{{ sighting.observed_at }}">{{ sighting.observed_at[:16] | replace('T', ' at ') }} UTC</time>
