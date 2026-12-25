@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  font: 112.5%/1.5 system-ui, sans-serif;
+  color: #1f3025;
+  background: #f4f2e9;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 52rem); margin: 0 auto; padding: 2.5rem 0; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: 700 clamp(2rem, 6vw, 3.3rem)/1.1 Georgia, serif; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.page-heading { margin-bottom: 1.5rem; }
+
+.panel, .sighting, .empty {
+  background: #fffdf7;
+  border: 1px solid #d2d8c9;
+  border-radius: 0.75rem;
+}
+
+.panel { padding: clamp(1rem, 4vw, 1.5rem); }
+form { display: grid; gap: 1rem; margin-top: 1rem; }
+.field { display: grid; gap: 0.3rem; min-width: 0; }
+label { font-weight: 650; }
+small, time { color: #46584b; font-size: 0.9rem; }
+input, button { font: inherit; }
+input { width: 100%; min-width: 0; }
+input[type="text"], input[type="file"] {
+  border: 1px solid #899587;
+  border-radius: 0.4rem;
+  padding: 0.5rem;
+  background: #fff;
+  color: inherit;
+}
+input::file-selector-button {
+  background: #e6efe4;
+  color: inherit;
+  border: 0;
+  border-radius: 0.25rem;
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  margin-inline-end: 0.5rem;
+}
+button {
+  justify-self: start;
+  border: 0;
+  border-radius: 0.4rem;
+  padding: 0.55rem 1rem;
+  background: #24513c;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #173c2b; }
+:focus-visible { outline: 3px solid #1265a2; outline-offset: 3px; }
+.error { background: #fff0e9; color: #832e1a; padding: 0.65rem; margin-top: 0.8rem; }
+.sightings { margin-top: 2rem; }
+.empty { margin-top: 0.75rem; padding: 1rem; }
+.sighting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.sighting { overflow: hidden; }
+.sighting img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #e7ebdf; }
+.sighting-details { padding: 0.85rem 1rem; }

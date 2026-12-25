@@ -8,15 +8,17 @@ Work through the numbered iterations in order and check the completion criteria 
 
 **First milestone:** Open the journal and see one sighting created from a photo you already have.
 
-- [ ] Confirm Git and Python are available with `git --version` and `py --version`.
-- [ ] Create a virtual environment with `py -m venv .venv`. Use `.\.venv\Scripts\python.exe` to run Python and install project dependencies.
-- [ ] Add a `.gitignore` before committing code. Exclude virtual environments, local databases, captured media, secrets, and generated build files.
-- [ ] Start a small FastAPI app and record its dependencies so you can install them on Raspberry Pi OS later.
-- [ ] Add a file-based photo source and save one photo in a configurable media directory. Keep the source behind an interface that can also accept a Pi camera later.
-- [ ] Save a sighting in SQLite with a UTC timestamp, a manually entered species label, and a relative photo path. Keep database and media paths configurable.
-- [ ] Add an endpoint to list sightings and show the entry on a mobile-width journal page with the photo, species, and local time.
-- [ ] Restart the app and verify that the sighting still appears. Write down the exact commands needed to run it from a fresh clone.
-- [ ] Commit and push the working slice.
+- [x] Confirm Git and Python are available with `git --version` and `py --version`.
+- [x] Create a virtual environment with `py -m venv .venv`. Use `.\.venv\Scripts\python.exe` to run Python and install project dependencies.
+- [x] Add a `.gitignore` before committing code. Exclude virtual environments, local databases, captured media, secrets, and generated build files.
+- [x] Start a small FastAPI app and record its dependencies so you can install them on Raspberry Pi OS later.
+- [x] Add a file-based photo source and save one photo in a configurable media directory. Keep the source behind an interface that can also accept a Pi camera later.
+- [x] Save a sighting in SQLite with a UTC timestamp, a manually entered species label, and a relative photo path. Keep database and media paths configurable.
+- [x] Add an endpoint to list sightings and show the entry on a mobile-width journal page with the photo, species, and local time.
+- [x] Restart the app and verify that the sighting still appears. Write down the exact commands needed to run it from a fresh clone.
+- [x] Commit and push the working slice.
+
+The upload, saved image, journal, and SQLite record were verified across a server restart with a generated test image. See the [README](README.md#run-the-journal-on-windows) to run the app and try your own photo.
 
 ## Iteration 1 — Build the gravity-fed feeder
 

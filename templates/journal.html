@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birdwatching journal</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/journal.css') }}">
+  <script src="{{ url_for('static', path='/journal.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <h1>Birdwatching journal</h1>
+    </header>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a sighting</h2>
+      {% if error %}
+      <p class="error" role="alert">{{ error }}</p>
+      {% endif %}
+      <form action="{{ url_for('add_sighting') }}" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label for="species">Species</label>
+          <input id="species" name="species" type="text" maxlength="100" value="{{ species }}" required>
+        </div>
+        <div class="field">
+          <label for="photo">Photo</label>
+          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint" required>
+          <small id="photo-hint">JPEG, PNG, or WebP up to 10 MB and 24 megapixels.</small>
+        </div>
+        <button type="submit">Save sighting</button>
+      </form>
+    </section>
+
+    <section class="sightings" aria-labelledby="sightings-heading">
+      <h2 id="sightings-heading">Recent sightings</h2>
+      {% if sightings %}
+      <ul class="sighting-grid">
+        {% for sighting in sightings %}
+        <li>
+          <article class="sighting">
+            <img src="{{ url_for('sighting_photo', sighting_id=sighting.id) }}" alt="Sighting of {{ sighting.species }}" loading="lazy">
+            <div class="sighting-details">
+              <h3>{{ sighting.species }}</h3>
+              <time datetime="{{ sighting.observed_at }}">{{ sighting.observed_at[:16] | replace('T', ' at ') }} UTC</time>
+            </div>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty">No sightings yet. Add a photo to start your journal.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
